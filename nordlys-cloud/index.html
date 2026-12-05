@@ -111,7 +111,7 @@ async function pullCloud(){
       cloudReady=true;
       if(isAdmin) await pushCloud();
     }
-  }catch(e){console.warn('Nordlys cloud sync:',e.message);$('#saveStatus')&&($('#saveStatus').textContent='Skylagring ikke tilkoblet – viser lokalt innhold');}
+  }catch(e){alert('Supabase-feil: '+e.message);console.warn('Nordlys cloud sync:',e.message);$('#saveStatus')&&($('#saveStatus').textContent='Skylagring ikke tilkoblet – viser lokalt innhold');}
 }
 async function pushCloud(){
   if(!cloudClient||!cloudReady||!isAdmin||cloudSaving)return;
