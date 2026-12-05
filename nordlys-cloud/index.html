@@ -144,7 +144,7 @@ $('#loginBtn').onclick=()=>$('#loginOverlay').style.display='flex';$$('[data-clo
 $('#loginForm').onsubmit=async e=>{e.preventDefault();const err=$('#loginError');err.textContent='';
  if(!cloudClient){err.textContent='Skylagring er ikke satt opp ennå. Følg SETUP-NO.md og legg inn Supabase-nøklene i nordlys-config.js.';return;}
  const {data,error}=await cloudClient.auth.signInWithPassword({email:$('#email').value.trim(),password:$('#password').value});
- if(error){err.textContent='Innlogging feilet. Kontroller redaktørkontoen.';return;}
+if(error){err.textContent='Innlogging feilet: '+error.message;return;}
  isAdmin=true;$('#loginOverlay').style.display='none';$('#password').value='';$('#editOpen').style.display='inline-block';$('#loginBtn').textContent='Logget inn';await pullCloud();
 };
 $('#editOpen').onclick=()=>{openEditor('layout');$('#editor').style.display='flex'};$('#editorExit').onclick=()=>$('#editor').style.display='none';$('#previewBtn').onclick=()=>{$('#editor').style.display='none';showHome()};$('#publishBtn').onclick=async()=>{saveAll();await pushCloud();alert(cloudClient&&cloudReady?'Endringene er sendt til felles skylagring. Alle som åpner den publiserte nettsiden kan se dem.':'Dette er bare lagret lokalt. Sett opp Supabase og publiser nettsiden på en host først.');};$('#editorDocTitle').onchange=e=>{site.siteName=e.target.value;saveAll();renderSite()};
